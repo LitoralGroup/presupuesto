@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Litoral Group presupuesto</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta property="og:title" content="Litoral Group · Presupuesto de bebidas">
+<meta property="og:description" content="Cargá cuántos invitados son y armá al instante el presupuesto de bebidas de tu evento.">
+<meta name="theme-color" content="#2c3844">
+<meta name="claude:search" content="Cotizador online de bebidas para eventos. Se carga el tipo de evento, la cantidad de adultos y menores y la duración, y la página calcula cuánta cerveza, vino, fernet, espumante, vodka, gaseosas, agua y hielo hacen falta, eligiendo marca y presentación de una lista de precios, con total ajustable. Incluye servicios extra y un panel para editar precios y reglas de consumo. Parecido a una calculadora de presupuesto para fiestas o casamientos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#232d38;--panel:#2c3844;--ink:#f1ebc8;--mute:#aeb3a6;--line:#3d4a58;--dark:#2c3844;--gold:#e0b35a;--soft:#26313c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.08;margin:0;font-weight:800}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--dark);position:relative;overflow:hidden}
+header .waves{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:60px}
+.top{display:flex;align-items:center;gap:14px;padding-block:14px}
+.logo{width:clamp(150px,22vw,220px);height:auto;display:block;margin:-10px 0 -10px -12px}
+.top span{color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:end;padding-block:4px 64px}
+.hero h1{font-size:clamp(32px,5vw,50px)}
+.hero p{color:#d8d3b6;max-width:56ch;margin:10px 0 0}
+.hero svg{width:100%;max-width:320px;justify-self:end}
+.demo{display:inline-block;margin-top:14px;font-size:13px;background:rgba(0,0,0,.25);padding:4px 10px;border-radius:6px;color:#e3ddbd}
+main{padding-block:0 60px;margin-top:-34px;position:relative}
+.layout{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:18px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card h2{font-size:22px;margin-bottom:14px}
+.form{display:flex;flex-direction:column;gap:14px;position:sticky;top:12px}
+label,.lbl{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
+input,select{font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);min-height:44px;width:100%}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px}
+.types button,.seg button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 6px;min-height:44px;font-weight:600;font-size:14px}
+.types button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);color:var(--dark);border-color:var(--ink)}
+.marcas{display:flex;flex-direction:column;gap:12px;margin-top:-6px}
+.marcas h3{font-size:14px;font-weight:600;margin:0 0 6px;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:600;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--dark);border-color:var(--ink)}
+.chips button[aria-pressed=true]::before{content:"✓ "}
+.seg.f4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chk{flex-direction:row;align-items:center;gap:10px;font-weight:500;min-height:44px}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--gold);flex:none}
+.chk small{color:var(--mute);display:block}
+.res{display:flex;flex-direction:column;gap:18px}
+.total{background:var(--bg);border:2px solid var(--ink);border-radius:18px;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;align-items:end}
+.total small{display:block;color:var(--mute);font-size:14px;font-weight:600}
+.total b{font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.1}
+.total .per b{font-size:24px}
+.mix{display:flex;height:14px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.1);grid-column:1/-1}
+.mix i{display:block;height:100%}
+.legend{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--mute);font-weight:600;font-size:13px}
+td.n,th.n{text-align:right;white-space:nowrap}
+td small{display:block;color:var(--mute);font-size:13px}
+.cat{font-size:13px;color:var(--mute);font-weight:700;display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px}
+td select{min-height:40px;padding:6px 8px;font-size:15px;max-width:340px}
+.step{display:inline-flex;align-items:center;gap:4px}
+.step button{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:700;font-size:18px}
+.step output{min-width:34px;text-align:center;font-weight:700}
+.step.mod output{color:var(--gold)}
+.rm{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:13px;padding:4px 0;min-height:0}
+tr.sep td{background:var(--soft);font-weight:700;font-size:14px;padding-block:7px}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.add select{flex:1 1 240px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:var(--ink);color:var(--dark);border:0;border-radius:12px;padding:12px 18px;min-height:44px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.note{font-size:13px;color:var(--mute);margin:0}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.promise div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.promise b{display:block;font-size:17px;margin-bottom:2px}
+.promise p{margin:0;font-size:14px;color:var(--mute)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:18px}
+summary{cursor:pointer;padding:16px 18px;font-weight:800;font-size:18px;min-height:44px}
+.adm{padding:0 18px 18px;display:flex;flex-direction:column;gap:14px}
+.adm table input{min-height:38px;padding:6px 8px;text-align:right;max-width:130px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--dark);padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.form{position:static}.hero{grid-template-columns:1fr}.hero svg{display:none}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 5px}.det thead{display:none}.det tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding-block:10px;border-bottom:1px solid var(--line)}.det td{border:0;padding:0}.det td:first-child{grid-column:1/-1}.det td.pu{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top"><img src="logo.png" alt="Litoral Group" class="logo"><span>bebidas para eventos</span></div>
+    <div class="hero">
+      <div>
+        <h1>Armá el presupuesto de bebidas de tu evento</h1>
+        <p>Decinos cuántos van a ser y cuánto dura. Calculamos cantidades y precio al instante, y elegís las marcas que quieras.</p>
+        <span class="demo">Precios de la lista de Litoral Group. Hielo, envío y servicios: valores de ejemplo a confirmar.</span>
+      </div>
+      <svg viewBox="0 0 320 200" aria-hidden="true">
+        <ellipse cx="160" cy="188" rx="140" ry="9" fill="#000" opacity=".25"/>
+        <rect x="40" y="64" width="40" height="120" rx="8" fill="#2f7d5b"/><rect x="51" y="30" width="18" height="40" rx="5" fill="#2f7d5b"/><rect x="40" y="64" width="14" height="120" rx="7" fill="#fff" opacity=".12"/><rect x="44" y="108" width="32" height="34" rx="3" fill="#f1ebc8"/>
+        <rect x="96" y="48" width="36" height="136" rx="8" fill="#7a2338"/><rect x="106" y="16" width="16" height="40" rx="5" fill="#7a2338"/><rect x="100" y="104" width="28" height="40" rx="3" fill="#f1ebc8"/>
+        <path d="M150 92h44l-6 92h-32z" fill="#cfe9ea" opacity=".85"/><path d="M152 118h40l-4 66h-32z" fill="#f2b233"/><path d="M152 112h40v10h-40z" fill="#fff"/>
+        <rect x="208" y="110" width="30" height="74" rx="7" fill="#d8dde0"/><rect x="208" y="122" width="30" height="40" fill="#c8102e"/>
+        <path d="M252 96h48l-10 88h-28z" fill="#cfe9ea" opacity=".85"/><path d="M255 124h42l-7 60h-28z" fill="#5a2e1a"/><rect x="262" y="104" width="14" height="14" rx="3" fill="#fff" opacity=".8"/><rect x="278" y="110" width="12" height="12" rx="3" fill="#fff" opacity=".7"/>
+      </svg>
+    </div>
+  </div>
+  <svg class="waves" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C200 0 400 60 600 30 S1000 0 1200 30 V60 H0Z" fill="#232d38"/></svg>
+</header>
+
+<main class="wrap">
+  <div class="layout">
+    <form class="card form" id="f">
+      <h2>Tu evento</h2>
+      <div class="lbl">Tipo de evento<div class="types" id="types"></div></div>
+      <div class="nums">
+        <label>Adultos<input id="ad" type="number" min="0" max="3000" inputmode="numeric" value="120"></label>
+        <label>Menores<input id="me" type="number" min="0" max="3000" inputmode="numeric" value="20"></label>
+        <label>Horas<input id="hs" type="number" min="1" max="14" inputmode="numeric" value="6"></label>
+      </div>
+      <div class="lbl">Cuánto toman tus invitados<div class="seg" id="ritmo"></div></div>
+      <div class="lbl">Época<div class="seg" id="epoca"></div></div>
+      <div class="lbl" style="gap:2px">Tus marcas<span class="note">Tocá las que les gustan; podés elegir varias. Si no tocás ninguna en una bebida, no se incluye.</span></div>
+      <div id="marcas" class="marcas"></div>
+      <label>Fecha del evento<input id="fecha" type="date"></label>
+      <label class="chk"><input type="checkbox" id="bulto"><span>Redondear a bultos cerrados<small>Cajas y packs completos</small></span></label>
+      <div class="lbl">Servicios extra<div id="extras"></div></div>
+    </form>
+
+    <div class="res">
+      <div class="total" id="tot"></div>
+      <div class="card">
+        <h2>Detalle del presupuesto</h2>
+        <div class="scroll"><table class="det"><thead><tr><th>Producto</th><th class="n">Cantidad</th><th class="n pu">Precio</th><th class="n">Subtotal</th></tr></thead><tbody id="rows"></tbody></table></div>
+        <div class="add"><select id="addSel" aria-label="Producto para agregar"></select><button class="btn ghost" id="addBtn" type="button">Agregar producto</button></div>
+        <p class="note" style="margin-top:10px">Elegí la marca de cada bebida en su lista. Las cantidades se calculan solas; con − y + las ajustás y quedan marcadas en dorado.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        <button class="btn ghost" id="copy" type="button">Copiar presupuesto</button>
+        <button class="btn ghost" id="reset" type="button">Volver al cálculo automático</button>
+      </div>
+      <div class="promise">
+        <div><b>Pagás lo que se toma</b><p>Las botellas cerradas se devuelven y se descuentan del total.</p></div>
+        <div><b>Llevamos y retiramos</b><p>Entrega el día del evento y retiro de envases al día siguiente.</p></div>
+        <div><b>Todo frío</b><p>Hielo y conservadoras para que nada llegue caliente a la mesa.</p></div>
+      </div>
+      <details id="admin">
+        <summary>Precios y reglas de consumo (para Litoral Group)</summary>
+        <div class="adm">
+          <p class="note">Los cambios se aplican al instante y quedan guardados en este navegador.</p>
+          <div class="rules" id="rules"></div>
+          <label>Buscar producto<input id="q" type="search" placeholder="Ej.: fernet, quilmes, agua"></label>
+          <div class="scroll"><table><thead><tr><th>Producto</th><th class="n">Bulto</th><th class="n">Precio unitario</th></tr></thead><tbody id="prices"></tbody></table></div>
+          <button class="btn ghost" id="resetAdm" type="button" style="align-self:flex-start">Restaurar lista original</button>
+        </div>
+      </details>
+    </div>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => '$' + Math.round(n).toLocaleString('es-AR');
+
+/* Categorías: color, tamaño de la porción en litros (bebidas sin alcohol e hielo se miden en litros o kg) */
+const CATS = {
+  cer:{n:'Cerveza',c:'#f2b233',por:.33}, vin:{n:'Vino',c:'#b03a5b',por:.15}, fer:{n:'Fernet',c:'#a8683f',por:.075},
+  esp:{n:'Espumante',c:'#e9d38a',por:.125}, vod:{n:'Vodka',c:'#9fb4c7',por:.05}, ape:{n:'Aperitivos y licores',c:'#d0643a',por:.06},
+  gas:{n:'Gaseosas',c:'#c8102e',por:1}, agu:{n:'Agua',c:'#5bb7d6',por:1}, ene:{n:'Energizantes e isotónicas',c:'#7fbf5a',por:1}, hie:{n:'Hielo',c:'#a9d8e6',por:1}
+};
+/* Lista de precios de Litoral Group: [código, nombre, categoría, litros por unidad, unidades por bulto, precio unitario] */
+const LIST = [
+[1,'Cerveza 1890 1 L','cer',1,12,2713.59],[2,'Andes Origen lata 710 ml','cer',.71,16,3486.56],[3,'Andes Origen Rubia 1 L','cer',1,12,4126.09],
+[4,'Andes Origen Rubia barril 20 L (chopera)','cer',20,1,107435.85],[5,'Andes Origen Variedades 1 L','cer',1,12,4352.23],[6,'Bajo Cero 1 L','cer',1,12,2802.61],
+[7,'Brahma lata 710 ml','cer',.71,16,2873.86],[8,'Brahma 1 L','cer',1,12,3333.29],[9,'Brahma / Quilmes Clásica y Variedades 340 ml retornable','cer',.34,24,1402.12],
+[10,'Bud 340 ml retornable','cer',.34,24,1377.29],[11,'Bud 710 ml descartable','cer',.71,16,2790.93],[12,'Budweiser lata 710 ml','cer',.71,16,2790.93],
+[13,'Budweiser 1 L','cer',1,12,3103.18],[14,'Carpano Rosso + soda','ape',.95,1,6145.60],[15,'Espumante Barón B','esp',.75,6,39098.85],
+[16,'Espumante Chandon','esp',.75,6,19835.20],[17,'Espumante Latitud 33','esp',.75,6,10105.05],[18,'Espumante Luigi Bosca Extra Brut','esp',.75,6,16405.90],
+[19,'Espumante Mercier','esp',.75,6,10105.05],[20,'Corona 330 ml','cer',.33,24,3184.51],[21,'Corona 710 ml','cer',.71,12,5064.01],
+[22,'Agua Eco 1,5 L','agu',1.5,6,1780.22],[23,'Agua Eco 2 L','agu',2,6,1991.46],[24,'Agua Eco 500 ml','agu',.5,12,1297.06],
+[25,'Fernet Branca 1 L','fer',1,6,22139.80],[26,'Fernet Branca 450 ml','fer',.45,12,10990.55],[27,'Fernet Branca 750 ml','fer',.75,12,16571.50],
+[28,'Gaseosa 1,5 L regular','gas',1.5,6,2851.24],[29,'Gaseosa 3 L','gas',3,6,3325.85],[30,'Gaseosa 500 ml','gas',.5,6,1342.83],
+[31,'Gaseosa lata','gas',.354,24,1342.82],[32,'Gaseosa y H2OH! sin azúcar 1,5 L','gas',1.5,6,1868.80],[33,'Gatorade 1,25 L','ene',1.25,6,3913.29],
+[34,'Gatorade 500 ml','ene',.5,6,1821.71],[35,'Gatorade 750 ml','ene',.75,6,2462.68],[36,'Agua Glaciar 1,5 L','agu',1.5,6,1942.55],
+[37,'Agua Glaciar 500 ml','agu',.5,12,1361.26],[38,'H2O Still 500 ml','agu',.5,6,1178.12],[39,'Jägermeister','ape',.7,6,26083.55],
+[40,'Stella Artois lata 473 ml','cer',.473,24,3108.59],[41,'Andes Origen Rubia lata 473 ml','cer',.473,24,2414.16],[42,'Andes Origen Variedades lata 473 ml','cer',.473,24,2649.86],
+[43,'Brahma lata 473 ml','cer',.473,24,1950.50],[44,'Brahma Pomelo lata 473 ml','cer',.473,24,1957.62],[45,'Budweiser lata 473 ml','cer',.473,24,1871.85],
+[46,'Patagonia lata 473 ml','cer',.473,24,3411.42],[47,'Quilmes Variedades y 1890 lata 473 ml','cer',.473,12,2713.59],[48,'Quilmes Clásica lata 473 ml','cer',.473,24,2028.52],
+[49,'Mirinda 3 L','gas',3,6,2332.40],[50,'Mirinda y Guaraná 1,5 L','gas',1.5,6,1974.79],[51,'Mirinda y Guaraná 2,25 L','gas',2.25,8,1939.73],
+[52,'Agua NPV 1,5 L','agu',1.5,6,1512.21],[53,'Agua NPV 2,25 L','agu',2.25,6,1702.94],[54,'Agua NPV 500 ml','agu',.5,12,1215.46],
+[55,'Patagonia Amber barril 20 L (chopera)','cer',20,1,150479.93],[56,'Patagonia Amber barril 30 L (chopera)','cer',30,1,225716.32],[57,'Patagonia 730 ml','cer',.73,6,4961.10],
+[58,'Quilmes barril 20 L (chopera)','cer',20,1,79765.50],[59,'Quilmes barril 50 L (chopera)','cer',50,1,199406.60],[60,'Quilmes lata 710 ml','cer',.71,16,2951.57],
+[61,'Quilmes Clásica 1 L','cer',1,12,3333.29],[62,'Quilmes Variedades 1 L','cer',1,12,3333.29],[63,'Reco 2,25 L','gas',2.25,8,2386.18],
+[64,'Red Bull 250 ml','ene',.25,24,2464.72],[65,'Stella Artois 330 ml','cer',.33,24,3031.36],[66,'Stella Artois barril 20 L (chopera)','cer',20,1,131696.07],
+[67,'Stella Artois lata 710 ml','cer',.71,16,4512.97],[68,'Stella Artois 1 L','cer',1,12,5063.84],[69,'Vino Cordero con Piel de Lobo','vin',.75,6,4021.55],
+[70,'Vino Luigi Bosca Malbec','vin',.75,6,11672.50],[71,'Vino Trumpeter Malbec','vin',.75,6,8993.00],[72,'Vodka Belvedere 700 ml','vod',.7,6,73900.15],
+[73,'Vodka Sernova Clásico 700 ml','vod',.7,12,8366.25],[74,'Vodka Sernova Sabores 700 ml','vod',.7,6,9205.75],
+[900,'Hielo en cubos bolsa 2 kg (precio a confirmar)','hie',2,1,1800]
+];
+const DEF = LIST.map(([id,n,cat,vol,u,p])=>({id,n,cat,vol,u,p}));
+/* Marcas que el cliente puede elegir; f = producto según formato (bot = botella, lata 473, por = porrón, bar = barril) */
+const BRANDS = {
+  cer:[{k:'qui',n:'Quilmes',f:{bot:61,lata:48,por:9,bar:58}},{k:'bra',n:'Brahma',f:{bot:8,lata:43,por:9}},{k:'ste',n:'Stella Artois',f:{bot:68,lata:40,por:65,bar:66}},
+       {k:'and',n:'Andes Origen',f:{bot:3,lata:41,bar:4}},{k:'bud',n:'Budweiser',f:{bot:13,lata:45,por:10}},{k:'pat',n:'Patagonia',f:{bot:57,lata:46,bar:55}},
+       {k:'cor',n:'Corona',f:{bot:21,por:20}},{k:'q18',n:'1890',f:{bot:1,lata:47}},{k:'baj',n:'Bajo Cero',f:{bot:6}}],
+  vin:[{k:'cor',n:'Cordero con Piel de Lobo',f:{bot:69}},{k:'tru',n:'Trumpeter Malbec',f:{bot:71}},{k:'lui',n:'Luigi Bosca Malbec',f:{bot:70}}],
+  fer:[{k:'bra',n:'Branca',f:{bot:27}}],
+  esp:[{k:'lat',n:'Latitud 33',f:{bot:17}},{k:'mer',n:'Mercier',f:{bot:19}},{k:'lui',n:'Luigi Bosca',f:{bot:18}},{k:'cha',n:'Chandon',f:{bot:16}},{k:'bar',n:'Barón B',f:{bot:15}}],
+  vod:[{k:'ser',n:'Sernova',f:{bot:73}},{k:'sab',n:'Sernova Sabores',f:{bot:74}},{k:'bel',n:'Belvedere',f:{bot:72}}],
+  gas:[{k:'sur',n:'Gaseosas 3 L',f:{bot:29}},{k:'mir',n:'Mirinda',f:{bot:49}},{k:'gua',n:'Mirinda y Guaraná',f:{bot:51}},{k:'rec',n:'Reco',f:{bot:63}},{k:'sin',n:'Sin azúcar y H2OH!',f:{bot:32}}],
+  agu:[{k:'eco',n:'Eco',f:{bot:23}},{k:'gla',n:'Glaciar',f:{bot:36}},{k:'npv',n:'NPV',f:{bot:53}}],
+  hie:[{k:'hie',n:'Hielo',f:{bot:900}}]
+};
+const ASK = {cer:'¿Qué cerveza les gusta?',vin:'¿Qué vino?',fer:'Fernet',esp:'¿Qué espumante para el brindis?',vod:'¿Qué vodka?',gas:'¿Qué gaseosas?',agu:'¿Qué agua?'};
+const FORMATS = [{k:'bot',n:'Botella'},{k:'lata',n:'Lata'},{k:'por',n:'Porrón'},{k:'bar',n:'Barril'}];
+const DEFAULT_BRANDS = {cer:['qui'],vin:['tru'],fer:['bra'],esp:['lat'],vod:['ser'],gas:['sur'],agu:['npv'],hie:['hie']};
+const AUTO_CATS = ['cer','vin','fer','esp','vod','gas','agu','hie'];
+
+const TYPES = [
+  {id:'cas',n:'Casamiento',mix:{cer:.40,vin:.25,fer:.35,vod:0},brindis:true,def:{ad:120,me:15,hs:6}},
+  {id:'q15',n:'Cumple de 15',mix:{cer:.30,vin:.15,fer:.45,vod:.10},brindis:true,def:{ad:90,me:60,hs:6}},
+  {id:'fie',n:'Cumple o fiesta',mix:{cer:.50,vin:.05,fer:.35,vod:.10},brindis:false,def:{ad:40,me:5,hs:5}},
+  {id:'emp',n:'Empresarial',mix:{cer:.45,vin:.40,fer:.15,vod:0},brindis:true,def:{ad:60,me:0,hs:4}},
+  {id:'asa',n:'Asado o juntada',mix:{cer:.60,vin:.30,fer:.10,vod:0},brindis:false,def:{ad:12,me:3,hs:4}}
+];
+const RITMOS = [{id:'baj',n:'Poco',f:.75},{id:'nor',n:'Normal',f:1},{id:'alt',n:'Mucho',f:1.3}];
+const EPOCAS = [{id:'inv',n:'Invierno',f:.8},{id:'med',n:'Templado',f:1},{id:'ver',n:'Verano',f:1.3}];
+const DEF_RULES = {primera:2, siguiente:1, sinAlcohol:.18, aguaPct:.35, hieloKg:.8, mezcla:.25};
+const EXTRAS = [
+  {id:'env',n:'Envío y retiro de envases',d:'Hasta 20 km · a confirmar',p:25000},
+  {id:'vas',n:'Vasos descartables',d:'2 por persona, pack de 50 · a confirmar',p:4500,per:'vasos'},
+  {id:'con',n:'Conservadoras con frío',d:'1 cada 40 personas · a confirmar',p:9000,per:'cons'},
+  {id:'bar',n:'Barra con bartender',d:'Por hora de evento · a confirmar',p:18000,per:'horas'}
+];
+
+const load = (k,d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch(e) { return d; } };
+const store = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
+let priceOv = load('lg2_prices', {});
+let rules = {...DEF_RULES, ...load('lg2_rules', {})};
+const prod = id => { const p = DEF.find(x=>x.id===+id); return p && {...p, p: priceOv[p.id] ?? p.p}; };
+const ofCat = c => DEF.filter(p=>p.cat===c);
+
+const st = {type:'cas', ritmo:'nor', epoca:'ver', bulto:false, fmt:'bot', extras:{env:true,vas:true,con:false,bar:false}, brands:JSON.parse(JSON.stringify(DEFAULT_BRANDS)), over:{}, added:[]};
+const saved = load('lg3_state', null);
+if (saved && typeof saved==='object') Object.assign(st, saved, {brands:{...JSON.parse(JSON.stringify(DEFAULT_BRANDS)), ...(saved.brands||{}), hie:['hie']}, over:saved.over||{}, added:Array.isArray(saved.added)?saved.added:[]});
+
+/* necesidad por categoría, en porciones (alcohol) o litros/kg */
+function needs(){
+  const ad = Math.max(0, +$('#ad').value || 0), me = Math.max(0, +$('#me').value || 0), hs = Math.max(1, +$('#hs').value || 1);
+  const t = TYPES.find(x=>x.id===st.type), rf = RITMOS.find(x=>x.id===st.ritmo).f, ef = EPOCAS.find(x=>x.id===st.epoca).f;
+  const tragos = ad * (rules.primera + rules.siguiente * (hs - 1)) * rf;
+  const n = {
+    cer: tragos * t.mix.cer * (st.epoca==='ver'?1.1:st.epoca==='inv'?.9:1),
+    vin: tragos * t.mix.vin * (st.epoca==='inv'?1.15:1),
+    fer: tragos * t.mix.fer, vod: tragos * t.mix.vod, esp: t.brindis ? ad : 0
+  };
+  const sa = (ad + me) * hs * rules.sinAlcohol * ef + (n.fer + n.vod) * rules.mezcla;
+  n.gas = sa * (1 - rules.aguaPct); n.agu = sa * rules.aguaPct; n.hie = (ad + me) * rules.hieloKg * ef;
+  return {n, ad, me, hs};
+}
+const units = (need, p) => {
+  if (need <= 0) return 0;
+  let q = Math.ceil(need / (p.vol / CATS[p.cat].por));
+  if (st.bulto && p.u > 1) q = Math.ceil(q / p.u) * p.u;
+  return q;
+};
+
+function compute(){
+  const c = needs();
+  const lines = [];
+  AUTO_CATS.forEach(cat=>{
+    const sel = BRANDS[cat].filter(b=>(st.brands[cat]||[]).includes(b.k));
+    sel.forEach(b=>{
+      const p = prod(cat==='cer' ? (b.f[st.fmt] ?? b.f.bot) : b.f.bot), base = units(c.n[cat] / sel.length, p), key = cat + ':' + b.k;
+      const qty = st.over[key] ?? base;
+      lines.push({key, cat, p, brand:b.n, base, qty, sub: qty*p.p, mod: st.over[key] !== undefined && st.over[key] !== base, auto:true});
+    });
+  });
+  st.added.forEach((a,i)=>{ const p = prod(a.id); if (p) lines.push({key:'a'+i, idx:i, cat:p.cat, p, base:a.q, qty:a.q, sub:a.q*p.p, mod:false, auto:false}); });
+  const people = c.ad + c.me;
+  const ex = EXTRAS.filter(e=>st.extras[e.id]).map(e=>{
+    const qty = e.per==='vasos' ? Math.ceil(people*2/50) : e.per==='cons' ? Math.max(1, Math.ceil(people/40)) : e.per==='horas' ? c.hs : 1;
+    return {...e, qty, sub: qty*e.p};
+  });
+  const bev = lines.reduce((a,l)=>a+l.sub,0), exT = ex.reduce((a,e)=>a+e.sub,0);
+  return {c, lines, ex, bev, exT, total: bev + exT};
+}
+
+function render(){
+  const r = compute(), people = r.c.ad + r.c.me;
+  const byCat = Object.keys(CATS).map(k=>({k, v: r.lines.filter(l=>l.cat===k).reduce((a,l)=>a+l.sub,0)})).filter(x=>x.v>0);
+  $('#tot').innerHTML = `
+    <div><small>Total estimado</small><b>${money(r.total)}</b></div>
+    <div class="per"><small>Por invitado</small><b>${people ? money(r.total/people) : '—'}</b></div>
+    <div class="per"><small>Bebidas · extras</small><b style="font-size:19px">${money(r.bev)} · ${money(r.exT)}</b></div>
+    ${r.bev ? `<div class="mix" role="img" aria-label="Reparto del gasto en bebidas">${byCat.map(x=>`<i style="width:${x.v/r.bev*100}%;background:${CATS[x.k].c}"></i>`).join('')}</div>
+    <div class="legend">${byCat.map(x=>`<span style="--c:${CATS[x.k].c}">${esc(CATS[x.k].n)} ${Math.round(x.v/r.bev*100)}%</span>`).join('')}</div>` : ''}`;
+  $('#rows').innerHTML = r.lines.filter(l=>!l.auto || l.qty>0 || l.mod).map(row).join('') +
+    (r.ex.length ? `<tr class="sep"><td colspan="4">Servicios</td></tr>` + r.ex.map(e=>`<tr><td>${esc(e.n)}<small>${esc(e.d)}</small></td><td class="n">${e.qty}</td><td class="n pu">${money(e.p)}</td><td class="n">${money(e.sub)}</td></tr>`).join('') : '');
+  $('#wa').href = 'https://wa.me/?text=' + encodeURIComponent(text(r));
+  store('lg3_state', st);
+}
+function row(l){
+  const C = CATS[l.cat];
+  const name = l.auto ? `<b>${esc(l.p.n)}</b>` : `<b>${esc(l.p.n)}</b> <button type="button" class="rm" data-rm="${l.idx}">quitar</button>`;
+  const nb = Math.floor(l.qty/l.p.u), rest = l.qty % l.p.u;
+  const bul = l.p.u > 1 && l.qty ? [nb ? `${nb} bulto${nb===1?'':'s'} de ${l.p.u}` : '', rest ? `${rest} suelta${rest===1?'':'s'}` : ''].filter(Boolean).join(' + ') : '';
+  return `<tr${!l.qty && l.auto ? ' style="opacity:.6"' : ''}><td><div class="cat"><span class="dot" style="background:${C.c}"></span>${esc(C.n)}</div>${name}${l.mod ? `<small>Sugerido: ${l.base}</small>` : ''}${bul ? `<small>${bul}</small>` : ''}</td>
+    <td class="n"><span class="step${l.mod?' mod':''}"><button type="button" data-k="${l.key}" data-d="-1" aria-label="Menos ${esc(l.p.n)}">−</button><output>${l.qty}</output><button type="button" data-k="${l.key}" data-d="1" aria-label="Más ${esc(l.p.n)}">+</button></span></td>
+    <td class="n pu">${money(l.p.p)}</td><td class="n">${money(l.sub)}</td></tr>`;
+}
+function text(r){
+  const t = TYPES.find(x=>x.id===st.type).n, f = $('#fecha').value;
+  const fd = f ? (()=>{const [y,m,d]=f.split('-');return ` (${d}/${m}/${y})`;})() : '';
+  return `Hola Litoral Group, quiero este presupuesto:\n${t}${fd} · ${r.c.ad} adultos, ${r.c.me} menores · ${r.c.hs} horas\n\n` +
+    r.lines.filter(l=>l.qty>0).map(l=>`${l.qty} x ${l.p.n}: ${money(l.sub)}`).join('\n') +
+    (r.ex.length ? '\n' + r.ex.map(e=>`${e.n} (${e.qty}): ${money(e.sub)}`).join('\n') : '') +
+    `\n\nTotal estimado: ${money(r.total)}`;
+}
+
+function renderForm(){
+  $('#types').innerHTML = TYPES.map(t=>`<button type="button" data-t="${t.id}" aria-pressed="${st.type===t.id}">${esc(t.n)}</button>`).join('');
+  $('#ritmo').innerHTML = RITMOS.map(t=>`<button type="button" data-r="${t.id}" aria-pressed="${st.ritmo===t.id}">${esc(t.n)}</button>`).join('');
+  $('#epoca').innerHTML = EPOCAS.map(t=>`<button type="button" data-e="${t.id}" aria-pressed="${st.epoca===t.id}">${esc(t.n)}</button>`).join('');
+  $('#extras').innerHTML = EXTRAS.map(e=>`<label class="chk"><input type="checkbox" id="x-${e.id}" data-x="${e.id}" ${st.extras[e.id]?'checked':''}><span>${esc(e.n)} · ${money(e.p)}<small>${esc(e.d)}</small></span></label>`).join('');
+  $('#bulto').checked = st.bulto;
+  const t = TYPES.find(x=>x.id===st.type);
+  $('#marcas').innerHTML = Object.keys(ASK).filter(c=>c!=='esp' || t.brindis).map(c=>`<div><h3>${esc(ASK[c])}</h3>
+    ${c==='cer' ? `<div class="seg f4" style="margin-bottom:8px">${FORMATS.map(f=>`<button type="button" data-fmt="${f.k}" aria-pressed="${st.fmt===f.k}">${esc(f.n)}</button>`).join('')}</div>` : ''}
+    <div class="chips">${BRANDS[c].map(b=>`<button type="button" data-bc="${c}" data-bk="${b.k}" aria-pressed="${(st.brands[c]||[]).includes(b.k)}">${esc(b.n)}</button>`).join('')}</div></div>`).join('');
+  $('#addSel').innerHTML = Object.keys(CATS).map(c=>`<optgroup label="${esc(CATS[c].n)}">${ofCat(c).map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join('')}</optgroup>`).join('');
+}
+function renderAdmin(){
+  const R = [['primera','Tragos por adulto, 1.ª hora',.5],['siguiente','Tragos por adulto, horas siguientes',.25],['sinAlcohol','Litros sin alcohol por persona y hora',.02],['aguaPct','Parte del sin alcohol que es agua (0 a 1)',.05],['hieloKg','Kg de hielo por persona',.1],['mezcla','Litros de gaseosa por trago de fernet o vodka',.05]];
+  $('#rules').innerHTML = R.map(([k,n,s])=>`<label>${esc(n)}<input type="number" step="${s}" min="0" id="r-${k}" data-rule="${k}" value="${rules[k]}"></label>`).join('');
+  renderPrices();
+}
+function renderPrices(){
+  const q = ($('#q').value || '').toLowerCase();
+  $('#prices').innerHTML = DEF.filter(p=>!q || p.n.toLowerCase().includes(q) || CATS[p.cat].n.toLowerCase().includes(q)).map(p=>`<tr><td>${esc(p.n)}<small>${esc(CATS[p.cat].n)}</small></td><td class="n">${p.u}</td><td class="n"><input type="number" min="0" step="1" id="p-${p.id}" data-price="${p.id}" value="${priceOv[p.id] ?? p.p}" aria-label="Precio ${esc(p.n)}"></td></tr>`).join('');
+}
+function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(()=>t.classList.remove('on'), 1800); }
+const resetAuto = () => { st.over = {}; };
+
+document.addEventListener('click', e=>{
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.t) {
+    st.type = b.dataset.t; const d = TYPES.find(x=>x.id===st.type).def;
+    $('#ad').value = d.ad; $('#me').value = d.me; $('#hs').value = d.hs;
+    resetAuto(); renderForm(); render(); toast(`Cargamos ${d.ad} adultos, ${d.me} menores y ${d.hs} horas: cambialo si hace falta`);
+  }
+  else if (b.dataset.r) { st.ritmo = b.dataset.r; resetAuto(); renderForm(); render(); }
+  else if (b.dataset.e) { st.epoca = b.dataset.e; resetAuto(); renderForm(); render(); }
+  else if (b.dataset.bc) {
+    const c = b.dataset.bc, k = b.dataset.bk, cur = st.brands[c] || (st.brands[c] = []);
+    const i = cur.indexOf(k); if (i >= 0) cur.splice(i, 1); else cur.push(k);
+    Object.keys(st.over).forEach(x=>{ if (x.startsWith(c + ':')) delete st.over[x]; });
+    renderForm(); render();
+  }
+  else if (b.dataset.fmt) { st.fmt = b.dataset.fmt; Object.keys(st.over).forEach(x=>{ if (x.startsWith('cer:')) delete st.over[x]; }); renderForm(); render(); }
+  else if (b.dataset.k) {
+    const r = compute(), l = r.lines.find(x=>x.key===b.dataset.k);
+    const step = st.bulto && l.p.u > 1 ? l.p.u : 1, v = Math.max(0, l.qty + (+b.dataset.d) * step);
+    if (l.auto) { if (v === l.base) delete st.over[l.key]; else st.over[l.key] = v; }
+    else st.added[l.idx].q = v;
+    render();
+  }
+  else if (b.dataset.rm !== undefined) { st.added.splice(+b.dataset.rm, 1); render(); }
+  else if (b.id==='addBtn') {
+    const id = +$('#addSel').value, ex = st.added.find(a=>a.id===id), p = prod(id);
+    if (ex) ex.q += 1; else st.added.push({id, q: st.bulto && p.u > 1 ? p.u : 1});
+    render(); toast('Agregado: ' + p.n);
+  }
+  else if (b.id==='reset') { resetAuto(); render(); toast('Volvimos al cálculo automático'); }
+  else if (b.id==='copy') { navigator.clipboard?.writeText(text(compute())).then(()=>toast('Presupuesto copiado'), ()=>toast('No se pudo copiar')); }
+  else if (b.id==='resetAdm') { priceOv = {}; rules = {...DEF_RULES}; store('lg2_prices', priceOv); store('lg2_rules', rules); renderAdmin(); render(); toast('Lista original restaurada'); }
+});
+document.addEventListener('input', e=>{
+  const el = e.target;
+  if (['ad','me','hs'].includes(el.id)) { resetAuto(); render(); }
+  else if (el.id==='q') renderPrices();
+  else if (el.dataset.rule) { rules[el.dataset.rule] = Math.max(0, +el.value || 0); store('lg2_rules', rules); render(); }
+  else if (el.dataset.price) { priceOv[el.dataset.price] = Math.max(0, +el.value || 0); store('lg2_prices', priceOv); render(); }
+});
+document.addEventListener('change', e=>{
+  const el = e.target;
+  if (el.dataset.x) { st.extras[el.dataset.x] = el.checked; render(); }
+  else if (el.id==='bulto') { st.bulto = el.checked; resetAuto(); render(); }
+  else if (el.id==='fecha') render();
+});
+$('#f').addEventListener('submit', e=>e.preventDefault());
+
+/* el panel de precios solo se ve entrando con #admin al final del link */
+const showAdmin = () => { $('#admin').hidden = location.hash !== '#admin'; };
+window.addEventListener('hashchange', showAdmin); showAdmin();
+{ const d = TYPES.find(x=>x.id===st.type).def; $('#ad').value = d.ad; $('#me').value = d.me; $('#hs').value = d.hs; }
+renderForm(); renderAdmin(); render();
+}
+</script>
+</body>
+</html>
